@@ -1,0 +1,17 @@
+{
+  "name": "card-checker",
+  "version": "1.0.0",
+  "description": "Tool to check XML feeds and OG tags for carousel cards",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:client": "cd client && npm run dev",
+    "dev:server": "cd server && npm run dev"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

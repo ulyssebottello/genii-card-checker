@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-ink: #1a1a2e;
+  --color-ink-muted: #4a4a6a;
+  --color-ink-subtle: #8888aa;
+  
+  --color-surface: #ffffff;
+  --color-surface-raised: #f8f9fc;
+  --color-surface-overlay: #ffffff;
+  
+  --color-accent: #6366f1;
+  --color-accent-hover: #4f46e5;
+  --color-accent-subtle: #eef2ff;
+  
+  --color-border: #e5e7eb;
+  --color-border-strong: #d1d5db;
+  
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("https://fonts.gstatic.com/s/dmsans/v14/rP2Hp2ywxg089UriASitCBimCw.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("https://fonts.gstatic.com/s/dmsans/v14/rP2Hp2ywxg089UriASitCBimCw.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("https://fonts.gstatic.com/s/dmsans/v14/rP2Hp2ywxg089UriASitCBimCw.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4e9f2 100%);
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface-raised);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-subtle);
+}
+
+/* Drag and Drop styles */
+.draggable-field {
+  touch-action: none;
+}
+
+.draggable-field.dragging {
+  opacity: 0.5;
+  transform: scale(0.95);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.draggable-field:active {
+  cursor: grabbing;
+}
+
+/* Smooth animations */
+@keyframes pulse-border {
+  0%, 100% {
+    border-color: var(--color-accent);
+    opacity: 1;
+  }
+  50% {
+    border-color: var(--color-accent);
+    opacity: 0.5;
+  }
+}
+
+.drop-zone-active {
+  animation: pulse-border 1s ease-in-out infinite;
+}
+
+/* Field source badges */
+.source-badge-xml {
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+  border-color: #6ee7b7;
+  color: #047857;
+}
+
+.source-badge-og {
+  background: linear-gradient(135deg, #faf5ff 0%, #ede9fe 100%);
+  border-color: #c4b5fd;
+  color: #6d28d9;
+}
+
+/* Radix Select animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes zoomOut {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.95); }
+}
+
+@keyframes slideInFromTop {
+  from { transform: translateY(-8px); }
+  to { transform: translateY(0); }
+}
+
+@keyframes slideInFromBottom {
+  from { transform: translateY(8px); }
+  to { transform: translateY(0); }
+}
+
+[data-state="open"].animate-in {
+  animation: fadeIn 150ms ease-out, zoomIn 150ms ease-out;
+}
+
+[data-state="closed"].animate-out {
+  animation: fadeOut 100ms ease-in, zoomOut 100ms ease-in;
+}
+
+[data-side="bottom"].slide-in-from-top-2 {
+  animation: slideInFromTop 150ms ease-out;
+}
+
+[data-side="top"].slide-in-from-bottom-2 {
+  animation: slideInFromBottom 150ms ease-out;
+}
