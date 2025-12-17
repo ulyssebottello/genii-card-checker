@@ -1,4 +1,5 @@
-import { DragEvent, useState } from 'react';
+import type { DragEvent } from 'react';
+import { useState } from 'react';
 import type { FieldSource } from '../types';
 
 interface DropZoneProps {
