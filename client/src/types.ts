@@ -10,29 +10,25 @@ export type ParsedXmlData = {
   itemElement: string;
 }
 
-export type OgData = {
-  url: string;
-  ogTags: Record<string, string>;
-  meta: {
-    title?: string;
-    description?: string;
-  };
-}
-
-export type CardMapping = {
-  image: string;
-  title: string;
-  description: string;
-  price: string;
-  url: string;
-}
-
-export type FieldSource = 'xml' | 'og';
-
-export type AvailableField = {
-  key: string;
-  source: FieldSource;
-  sampleValue?: string;
+/**
+ * Product metadata extracted from HTML page
+ * Matches the crawler's ProductMetadata type
+ */
+export type ProductMetadata = {
+  /** Product name/title */
+  readonly name: string;
+  /** Product description */
+  readonly description: string | null;
+  /** Product image URL */
+  readonly imageUrl: string | null;
+  /** Product price as string (e.g., "29.99") */
+  readonly price: string | null;
+  /** Price currency code (e.g., "EUR", "USD") */
+  readonly currency: string | null;
+  /** Product availability (e.g., "InStock", "OutOfStock", "PreOrder") */
+  readonly availability: string | null;
+  /** Original page URL */
+  readonly pageUrl: string;
 }
 
 // Dummy export to ensure the module is not empty

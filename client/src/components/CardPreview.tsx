@@ -4,10 +4,41 @@ interface CardPreviewProps {
   description?: string;
   price?: string;
   url?: string;
+  currency?: string;
+  availability?: string;
 }
 
-export function CardPreview({ image, title, description, price, url }: CardPreviewProps) {
-  const hasAnyData = image || title || description || price;
+export function CardPreview({ image, title, description, price, url, currency, availability }: CardPreviewProps) {
+  const hasAnyData = image || title || description || price || currency || availability;
+
+  // Parse availability status
+  const parseAvailability = (value?: string): { text: string; color: string; dotColor: string } | null => {
+    if (!value) return null;
+
+    const lowerValue = value.toLowerCase();
+
+    // Check for schema.org URLs or common text values
+    if (lowerValue.includes('instock') || lowerValue.includes('in stock') || lowerValue.includes('available')) {
+      return { text: 'In Stock', color: 'text-green-700', dotColor: 'bg-green-500' };
+    }
+    if (lowerValue.includes('outofstock') || lowerValue.includes('out of stock') || lowerValue.includes('unavailable')) {
+      return { text: 'Out of Stock', color: 'text-red-700', dotColor: 'bg-red-500' };
+    }
+    if (lowerValue.includes('preorder') || lowerValue.includes('pre-order')) {
+      return { text: 'Pre-Order', color: 'text-blue-700', dotColor: 'bg-blue-500' };
+    }
+    if (lowerValue.includes('discontinued')) {
+      return { text: 'Discontinued', color: 'text-gray-700', dotColor: 'bg-gray-500' };
+    }
+    if (lowerValue.includes('limitedavailability') || lowerValue.includes('limited')) {
+      return { text: 'Limited Stock', color: 'text-orange-700', dotColor: 'bg-orange-500' };
+    }
+
+    // If we can't parse it, show it as-is with a neutral color
+    return { text: value, color: 'text-gray-700', dotColor: 'bg-gray-400' };
+  };
+
+  const availabilityStatus = parseAvailability(availability);
 
   return (
     <div className="bg-surface rounded-2xl shadow-lg p-6 border border-border">
@@ -52,12 +83,21 @@ export function CardPreview({ image, title, description, price, url }: CardPrevi
               {title || <span className="text-gray-300">Product Title</span>}
             </h3>
 
-            {/* Price */}
-            {price && (
-              <p className="text-accent font-bold text-lg">
-                {price}
-              </p>
-            )}
+            {/* Price and Availability */}
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              {price && (
+                <p className="text-accent font-bold text-lg">
+                  {price}{currency && ` ${currency}`}
+                </p>
+              )}
+              {availabilityStatus && (
+                <span className={`flex items-center gap-1.5 text-xs px-2 py-1 rounded-full ${availabilityStatus.color} bg-opacity-10 font-medium`}
+                      style={{ backgroundColor: `${availabilityStatus.dotColor}15` }}>
+                  <span className={`w-2 h-2 rounded-full ${availabilityStatus.dotColor} animate-pulse`} />
+                  {availabilityStatus.text}
+                </span>
+              )}
+            </div>
 
             {/* Description */}
             <p className="text-gray-500 text-sm leading-relaxed line-clamp-3">
